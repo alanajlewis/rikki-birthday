@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copenhagen - 21 April 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EE;
+    --sand: #EDE8DF;
+    --copper: #B8794A;
+    --copper-light: #D4956C;
+    --dark: #1C1A16;
+    --mid: #4A4540;
+    --muted: #8A8278;
+    --border: #D8D0C4;
+    --white: #FFFDF9;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 80px 48px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    border: 80px solid rgba(184,121,74,0.12);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 40px solid rgba(184,121,74,0.08);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper-light);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(56px, 9vw, 96px);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--copper-light);
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(247,244,238,0.6);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 4px; height: 4px; background: var(--copper); border-radius: 50%; display: inline-block; }
+
+  /* ── Section headers ── */
+  .section-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 6px;
+  }
+
+  /* ── Layout ── */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
+
+  /* ── Flights ── */
+  .flights-bar {
+    background: var(--dark);
+    color: var(--cream);
+  }
+
+  .flights-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .flight-chip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+  }
+
+  .flight-chip .route {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  .flight-chip .code {
+    font-size: 11px;
+    color: var(--copper-light);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+  }
+
+  .flight-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.15);
+  }
+
+  .flights-note {
+    margin-left: auto;
+    font-size: 11px;
+    color: rgba(247,244,238,0.45);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── Main grid ── */
+  .main-grid {
+    padding: 56px 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  /* ── Day timeline ── */
+  .timeline { position: relative; }
+
+  .timeline-block {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 0 24px;
+    margin-bottom: 0;
+  }
+
+  .timeline-block:last-child .tl-line { display: none; }
+
+  .tl-time-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tl-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--copper);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .tl-ampm {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  .tl-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--copper);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .tl-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin-top: 4px;
+    min-height: 40px;
+  }
+
+  .tl-content {
+    padding-bottom: 40px;
+  }
+
+  .tl-tag {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 0.5px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+
+  .tl-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .tl-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  /* ── Restaurant cards ── */
+  .restaurant-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+  }
+
+  .restaurant-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .option-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--copper);
+    padding: 2px 7px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .rest-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+
+  .rest-card:hover { box-shadow: 0 4px 20px rgba(28,26,22,0.08); }
+
+  .rest-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 16px 18px 12px;
+    border-bottom: 0.5px solid var(--sand);
+  }
+
+  .rest-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .rest-card-type {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .booked-badge {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--copper);
+    border: 0.5px solid var(--copper);
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  .rest-menu {
+    padding: 14px 18px;
+  }
+
+  .rest-menu-title {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    color: var(--mid);
+    gap: 12px;
+  }
+
+  .menu-item .mi-name { flex: 1; }
+
+  .menu-item .mi-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .menu-more {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  /* ── Activity card ── */
+  .activity-card {
+    background: var(--sand);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .activity-icon {
+    width: 36px; height: 36px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+
+  .activity-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  .activity-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar { display: flex; flex-direction: column; gap: 28px; }
+
+  /* ── Hotel card ── */
+  .hotel-card {
+    background: var(--dark);
+    color: var(--cream);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .hotel-card-img {
+    height: 180px;
+    background: linear-gradient(135deg, #2A2620 0%, #1C1A16 50%, #322D26 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hotel-arch {
+    width: 120px;
+    height: 160px;
+    border: 2px solid rgba(184,121,74,0.35);
+    border-radius: 60px 60px 0 0;
+    position: relative;
+  }
+
+  .hotel-arch::after {
+    content: '';
+    position: absolute;
+    top: 12px; left: 12px; right: 12px;
+    bottom: 0;
+    border: 1px solid rgba(184,121,74,0.2);
+    border-radius: 48px 48px 0 0;
+  }
+
+  .hotel-year {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--copper-light);
+    letter-spacing: 0.2em;
+    font-weight: 500;
+  }
+
+  .hotel-card-body { padding: 22px 22px 22px; }
+
+  .hotel-eyebrow {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--copper-light);
+    margin-bottom: 8px;
+  }
+
+  .hotel-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .hotel-desc {
+    font-size: 12px;
+    color: rgba(247,244,238,0.55);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .hotel-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .amenity {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--copper-light);
+    border: 0.5px solid rgba(184,121,74,0.4);
+    padding: 4px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.05em;
+  }
+
+  .hotel-award {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 0.5px solid rgba(255,255,255,0.1);
+    font-size: 11px;
+    color: rgba(247,244,238,0.4);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ── Tips card ── */
+  .tips-card {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+
+  .tips-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .tip-item {
+    display: flex;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--mid);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .tip-icon {
+    color: var(--copper);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── Weather & currency ── */
+  .info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .info-tile {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .info-tile .big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .info-tile .label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 24px 32px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  footer span { color: var(--copper); }
+
+  .menu-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--copper);
+    text-decoration: none;
+    border: 0.5px solid var(--copper);
+    padding: 5px 12px;
+    border-radius: 2px;
+    margin-top: 12px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .menu-link:hover { background: var(--copper); color: var(--white); }
+
+  .pull-quote {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-left: 2px solid var(--copper);
+    background: var(--sand);
+    border-radius: 0 4px 4px 0;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+  .pull-quote cite {
+    display: block;
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-top: 6px;
+  }
+  .pull-quote a { color: var(--copper); text-underline-offset: 2px; }
+
+  /* ── Responsive ── */
+  @media (max-width: 700px) {
+    .main-grid { grid-template-columns: 1fr; padding: 32px 20px; }
+    .hero { padding: 48px 24px 40px; }
+    .flights-inner { padding: 16px 20px; }
+    .container { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eyebrow">A surprise awaits you</p>
+  <h1>Rikki turns 39<br><em>Copenhagen edition</em></h1>
+  <div style="font-family:'Cormorant Garamond', serif; font-size:clamp(18px,3vw,26px); font-weight:300; color:rgba(247,244,238,0.55); margin-bottom:24px; letter-spacing:0.01em;">Welcome to Copenhagen</div>
+  <div class="hero-meta">
+    <span><span class="dot"></span> Monday 21 April 2025</span>
+    <span><span class="dot"></span> One night, one city</span>
+    <span><span class="dot"></span> No kids</span>
+  </div>
+</header>
+
+<!-- FLIGHTS BAR -->
+<div class="flights-bar">
+  <div class="flights-inner">
+    <div class="flight-chip">
+      <div>
+        <div class="code">BA812 · Outbound</div>
+        <div class="route">LHR → CPH</div>
+      </div>
+      <div style="font-size:13px; color:rgba(247,244,238,0.6)">7:05 AM → 10:00 AM</div>
+    </div>
+    <div class="flight-divider"></div>
+    <div class="flight-chip">
+      <div>
+        <div class="code">BA819 · Return</div>
+        <div class="route">CPH → LHR</div>
+      </div>
+      <div style="font-size:13px; color:rgba(247,244,238,0.6)">4:15 PM departure</div>
+    </div>
+    <div class="flights-note">Heathrow T5 · Both days</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-grid">
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+
+    <!-- ARRIVE -->
+    <div class="timeline-block">
+      <div class="tl-time-col">
+        <div class="tl-time">10<span style="font-size:14px">am</span></div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-tag">Arrival</div>
+        <div class="tl-heading">Land in Copenhagen</div>
+        <div class="tl-sub">Copenhagen Airport (CPH) - city centre ~25 min by Metro</div>
+        <div class="activity-card" style="margin-top:0">
+          <div class="activity-icon">🚂</div>
+          <div>
+            <div class="activity-name">Metro to the hotel</div>
+            <div class="activity-desc">Take the M2 direct from the airport to Rådhuspladsen (City Hall Square) - our hotel is steps away.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECK IN -->
+    <div class="timeline-block">
+      <div class="tl-time-col">
+        <div class="tl-time">11<span style="font-size:14px">am</span></div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-tag">Hotel</div>
+        <div class="tl-heading">Drop our bags & head out</div>
+        <div class="tl-sub">Drop our bags and head out for a wander and a coffee</div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+          <div class="activity-card">
+            <div class="activity-icon">☕</div>
+            <div>
+              <div class="activity-name">Democratic Coffee · Krystalgade</div>
+              <div class="activity-desc">One of Copenhagen's most-loved specialty cafés, just a 5-minute walk from the hotel. Renowned for their almond croissant and beautiful ceramic cups. The perfect first stop.</div>
+            </div>
+          </div>
+          <div class="activity-card">
+            <div class="activity-icon">☕</div>
+            <div>
+              <div class="activity-name">Sonny · City centre</div>
+              <div class="activity-desc">A sleek, stylish café in the old streets near the centre. Single-origin organic coffee from La Cabra and KOPPI roasters - a very good cup with a touch of French cool.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKET WANDER -->
+    <div class="timeline-block">
+      <div class="tl-time-col">
+        <div class="tl-time">11:30<span style="font-size:11px">am</span></div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-tag">Explore</div>
+        <div class="tl-heading">Torvehallerne Food Market</div>
+        <div class="tl-sub">Open 10am–7pm · Israel Plads</div>
+        <div class="activity-card">
+          <div class="activity-icon">🧺</div>
+          <div>
+            <div class="activity-name">Copenhagen's finest food halls</div>
+            <div class="activity-desc">Two enormous glass halls packed with fresh produce, local cheeses, smørrebrød, coffee and pastries. Perfect for a nibble before lunch - don't fill up too much.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LUNCH -->
+    <div class="timeline-block">
+      <div class="tl-time-col">
+        <div class="tl-time">1<span style="font-size:14px">pm</span></div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-tag">Lunch · Booked 1:00 PM</div>
+        <div class="tl-heading">Choose our lunch</div>
+        <div class="tl-sub">Three very different options - all booked, just decide on the day</div>
+
+        <div class="restaurant-cards">
+
+          <!-- Kødbyens Fiskebar -->
+          <div class="rest-card">
+            <div class="rest-card-header">
+              <div>
+                <div class="option-label">Hipster Seafood</div>
+                <div class="rest-card-name">Kødbyens Fiskebar</div>
+                <div class="rest-card-type">Flæsketorvet 100 · Meatpacking District</div>
+              </div>
+              <div class="booked-badge">✓ Booked</div>
+            </div>
+            <div class="rest-menu">
+              <div class="rest-menu-title">Seafood-forward dinner menu (served at lunch too)</div>
+              <div class="menu-items">
+                <div class="menu-item"><span class="mi-name">Oysters from the cold Nordic waters, seasonal garnish</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Scallops with seasonal vegetables & beurre blanc</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Whole fish of the day, roasted with herbs</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Lobster with butter sauce & seasonal sides</span><span class="mi-price"></span></div>
+              </div>
+              <div class="menu-more">Iconic venue in Copenhagen's old meatpacking district. Industrial chic, superb seafood.</div>
+              <a class="menu-link" href="https://fiskebaren.dk/wp-content/uploads/2025/12/Menu-English-10.12.2025-Dinner.pdf" target="_blank">↗ View menu (PDF)</a>
+            </div>
+          </div>
+
+          <!-- Locale 21 -->
+          <div class="rest-card">
+            <div class="rest-card-header">
+              <div>
+                <div class="option-label">Modern Italian</div>
+                <div class="rest-card-name">Locale 21</div>
+                <div class="rest-card-type">Ny Østergade 21 · Bistro-style Italian</div>
+              </div>
+              <div class="booked-badge">✓ Booked</div>
+            </div>
+            <div class="rest-menu">
+              <div class="rest-menu-title">Sample menu highlights</div>
+              <div class="menu-items">
+                <div class="menu-item"><span class="mi-name">Oysters (6 pcs), colatura vinaigrette</span><span class="mi-price">198 DKK</span></div>
+                <div class="menu-item"><span class="mi-name">Anchovies, whipped butter, crostini</span><span class="mi-price">98 DKK</span></div>
+                <div class="menu-item"><span class="mi-name">Pappardelle, rabbit ragù, merian</span><span class="mi-price">168 DKK</span></div>
+                <div class="menu-item"><span class="mi-name">Agnolotti del plin, veal & salsiccia</span><span class="mi-price">178 DKK</span></div>
+                <div class="menu-item"><span class="mi-name">Tomato, stracciatella, onion, basil</span><span class="mi-price">138 DKK</span></div>
+              </div>
+              <div class="menu-more">Known for the best agnolotti outside Piedmont. Highly buzzy, book ahead.</div>
+              <a class="menu-link" href="https://locale21.dk/menu/" target="_blank">↗ View full menu</a>
+            </div>
+          </div>
+
+          <!-- Restaurant Puk -->
+          <div class="rest-card">
+            <div class="rest-card-header">
+              <div>
+                <div class="option-label">Traditional Danish</div>
+                <div class="rest-card-name">Restaurant Puk</div>
+                <div class="rest-card-type">Vandkunsten 8 · Est. 1750 · Historic smørrebrød</div>
+              </div>
+              <div class="booked-badge">✓ Booked</div>
+            </div>
+            <div class="rest-menu">
+              <div class="rest-menu-title">Classic smørrebrød (open sandwich on rye)</div>
+              <div class="menu-items">
+                <div class="menu-item"><span class="mi-name">PUK's signature herring, dill cream, aquavit & spiced egg</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Smoked salmon, poached egg, spinach & hollandaise on sourdough</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Roast beef, horseradish, pickled cucumbers & crispy onions</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Sand crab, cold-water shrimps, avocado & fresh herbs</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Moules frites - Vilsund mussels, white wine, garlic & aïoli</span><span class="mi-price"></span></div>
+              </div>
+              <div class="menu-more">One of Copenhagen's oldest buildings. Original ceiling beams, a 100-year-old fountain in the courtyard.</div>
+              <a class="menu-link" href="https://www.restaurantpuk.dk/en/lunch/" target="_blank">↗ View lunch menu</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- AFTERNOON -->
+    <div class="timeline-block">
+      <div class="tl-time-col">
+        <div class="tl-time">3<span style="font-size:14px">pm</span></div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-tag">Afternoon · Explore</div>
+        <div class="tl-heading">Wander the city</div>
+        <div class="tl-sub">Copenhagen is made for wandering</div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+          <div class="activity-card">
+            <div class="activity-icon">🥐</div>
+            <div>
+              <div class="activity-name">Juno the Bakery · Østerbro</div>
+              <div class="activity-desc">One of the most celebrated bakeries in the world - founded by a former Noma chef. The cardamom bun is legendary. Buns are baked all day so they're always warm. We could rent some bikes and ride there. Apparently worth going out of our way for.</div>
+              <div class="pull-quote">"The cardamom bun might be the best I've ever had. Great coffee too." <cite>- James Dimitri, <a href="https://jamesdimitri.co.uk/2024/02/01/how-to-eat-well-in-copenhagen/" target="_blank">How To Eat Well in Copenhagen</a></cite></div>
+            </div>
+          </div>
+          <div class="activity-card">
+            <div class="activity-icon">🚶</div>
+            <div>
+              <div class="activity-name">Værnedamsvej - "Little Paris"</div>
+              <div class="activity-desc">Copenhagen's most charming street. French wine bars, artisan cheese shops, flower stalls, and independent boutiques. Recommended by my Norwegian colleague.</div>
+            </div>
+          </div>
+          <div class="activity-card">
+            <div class="activity-icon">🍷</div>
+            <div>
+              <div class="activity-name">Den Lille Blå or Bottega Barlie</div>
+              <div class="activity-desc">Two of the city's best wine bars for a pre-dinner glass. Natural wines, intimate settings, no fuss.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAUNA -->
+    <div class="timeline-block">
+      <div class="tl-time-col">
+        <div class="tl-time">4–5<span style="font-size:11px">pm</span></div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-tag">Optional · Wellness</div>
+        <div class="tl-heading">SaunaNord</div>
+        <div class="tl-sub">Harbour sauna - confirm opening before visiting</div>
+        <div class="activity-card">
+          <div class="activity-icon">♨️</div>
+          <div>
+            <div class="activity-name">Waterfront sauna & cold plunge</div>
+            <div class="activity-desc">Copenhagen's legendary harbour sauna culture. Sweat, plunge into the harbour, repeat. A quintessentially Danish experience to freshen up before dinner.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DINNER -->
+    <div class="timeline-block">
+      <div class="tl-time-col">
+        <div class="tl-time">8<span style="font-size:14px">pm</span></div>
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-tag">Dinner · Booked 8:00–8:15 PM</div>
+        <div class="tl-heading">Choose your dinner</div>
+        <div class="tl-sub">Four exceptional options - all ours to decide</div>
+
+        <div class="restaurant-cards">
+
+          <!-- Bottega Barlie -->
+          <div class="rest-card">
+            <div class="rest-card-header">
+              <div>
+                <div class="option-label">Italian-Mediterranean · 8pm</div>
+                <div class="rest-card-name">Bottega Barlie</div>
+                <div class="rest-card-type">Fredericiagade 78 · Wine bar & sharing plates</div>
+              </div>
+              <div class="booked-badge">✓ Booked</div>
+            </div>
+            <div class="rest-menu">
+              <div class="rest-menu-title">The style</div>
+              <div class="menu-items">
+                <div class="menu-item"><span class="mi-name">Artisan sourdough, parsley butter & pickled anchovy</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Fresh seasonal seafood dishes, Italian-inspired</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Small sharing plates with Mediterranean flair</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Extensive natural wine list, lovingly curated</span><span class="mi-price"></span></div>
+              </div>
+              <div class="menu-more">Cosy, buzzy, lively. Great for wine lovers. Outdoor terrace with heaters.</div>
+              <a class="menu-link" href="https://barlie.dk/en/menu/" target="_blank">↗ View dinner menu</a>
+            </div>
+          </div>
+
+          <!-- Restaurant Radio -->
+          <div class="rest-card">
+            <div class="rest-card-header">
+              <div>
+                <div class="option-label">New Nordic · Michelin Bib · 8:15pm</div>
+                <div class="rest-card-name">Restaurant Radio</div>
+                <div class="rest-card-type">Julius Thomsens Gade 12 · Seasonal tasting menu</div>
+              </div>
+              <div class="booked-badge">✓ Booked</div>
+            </div>
+            <div class="rest-menu">
+              <div class="rest-menu-title">April seasonal menu highlights</div>
+              <div class="menu-items">
+                <div class="menu-item"><span class="mi-name">Monthly-changing tasting menu - 5 or 7 courses</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Sustainably caught Nordic fish from Danish coastline</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Spring rhubarb, green peas, wild herbs</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Organic ingredients from their own two-hectare farm</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Wine pairing available - highly recommended</span><span class="mi-price"></span></div>
+              </div>
+              <div class="menu-more">Michelin Bib Gourmand since 2015. One of Copenhagen's most beloved neighbourhood restaurants.</div>
+              <a class="menu-link" href="https://restaurantradio.dk/en/food-and-drinks/" target="_blank">↗ View dinner menu</a>
+            </div>
+          </div>
+
+          <!-- Pluto -->
+          <div class="rest-card">
+            <div class="rest-card-header">
+              <div>
+                <div class="option-label">Casual Brasserie · Michelin Bib · 8:15pm</div>
+                <div class="rest-card-name">Pluto</div>
+                <div class="rest-card-type">Borgergade 16 · Sharing plates & natural wine</div>
+              </div>
+              <div class="booked-badge">✓ Booked</div>
+            </div>
+            <div class="rest-menu">
+              <div class="rest-menu-title">Highlights from the menu</div>
+              <div class="menu-items">
+                <div class="menu-item"><span class="mi-name">Signature savoury waffles - a Pluto institution</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Oysters & cold seafood snacks</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">Pork belly & bone marrow croquettes</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">10-course tasting menu option at 450 DKK</span><span class="mi-price"></span></div>
+                <div class="menu-item"><span class="mi-name">À la carte sharing plates - produce, fish, seafood</span><span class="mi-price"></span></div>
+              </div>
+              <div class="menu-more">New York industrial loft meets Copenhagen cool. Open kitchen, marble bar, unbeatable value. "Best food we had in Copenhagen" - recent guests.</div>
+              <a class="menu-link" href="https://restaurantpluto.dk/en/menu-card/" target="_blank">↗ View dinner menu</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- NIGHT -->
+    <div class="timeline-block">
+      <div class="tl-time-col">
+        <div class="tl-time">late</div>
+        <div class="tl-dot"></div>
+        <div class="tl-line" style="min-height:10px"></div>
+      </div>
+      <div class="tl-content" style="padding-bottom:0">
+        <div class="tl-tag">Night</div>
+        <div class="tl-heading">Wine & wander</div>
+        <div class="tl-sub">If we want to go for a final wander and tipple - we can explore Copenhagen at night.</div>
+        <div class="activity-card">
+          <div class="activity-icon">🌙</div>
+          <div>
+            <div class="activity-name">Den Lille Blå or Bottega Barlie</div>
+            <div class="activity-desc">Copenhagen's natural wine scene is apparently exceptional. Both spots are neighbourhood gems - great for a late glass before wandering back to our hotel.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- /timeline -->
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Hotel -->
+    <div class="hotel-card">
+      <div class="hotel-card-img">
+        <div class="hotel-arch"></div>
+        <div class="hotel-year">ESTABLISHED 1899</div>
+      </div>
+      <div class="hotel-card-body">
+        <div class="hotel-eyebrow">Our home for the night</div>
+        <div class="hotel-name">Hotel Bella<br>Grande</div>
+        <div class="hotel-desc">Voted one of Europe's best boutique hotels in Condé Nast Traveller 2025. A timeless boutique hotel in a historic 1899 building, moments from City Hall Square. Nostalgic charm meets modern sophistication - with the lively Italian restaurant Donna on the ground floor.</div>
+        <div class="hotel-amenities">
+          <span class="amenity">24hr Reception</span>
+          <span class="amenity">Gym</span>
+          <span class="amenity">Bike Rental</span>
+          <span class="amenity">Restaurant Donna</span>
+          <span class="amenity">Free WiFi</span>
+          <span class="amenity">City Centre</span>
+        </div>
+        <div class="hotel-award">✦ Condé Nast Traveller Readers' Choice - Best Hotels in Europe 2025</div>
+      </div>
+    </div>
+
+    <!-- Weather & Info -->
+    <div>
+      <p class="section-label">Forecast · 21–22 April · Copenhagen</p>
+      <div class="info-row">
+        <div class="info-tile">
+          <div style="font-size:10px; font-weight:500; letter-spacing:0.1em; color:var(--copper); margin-bottom:6px; text-transform:uppercase">Mon 21 Apr</div>
+          <div class="big">12°</div>
+          <div style="font-size:18px; margin:4px 0">☀️</div>
+          <div class="label">Sunny · 0% rain</div>
+        </div>
+        <div class="info-tile">
+          <div style="font-size:10px; font-weight:500; letter-spacing:0.1em; color:var(--copper); margin-bottom:6px; text-transform:uppercase">Tue 22 Apr</div>
+          <div class="big">14°</div>
+          <div style="font-size:18px; margin:4px 0">🌤️</div>
+          <div class="label">Sunny spells · 0% rain</div>
+        </div>
+        <div class="info-tile">
+          <div class="big" style="font-size:22px; padding-top:6px">DKK</div>
+          <div class="label">Currency</div>
+        </div>
+        <div class="info-tile">
+          <div class="big" style="font-size:20px; padding-top:5px">~25min</div>
+          <div class="label">Airport → City</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="tips-card">
+      <div class="tips-title">A few helpful notes</div>
+
+      <div class="tip-item">
+        <span class="tip-icon">→</span>
+        <span>All restaurants are pre-booked but we pick on the day - the choice is ours (yours!).</span>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">→</span>
+        <span>Copenhagen is very walkable. The hotel is central - most of the restaurants are within 20 minutes on foot.</span>
+      </div>
+      <div class="tip-item">
+        <span class="tip-icon">→</span>
+        <span>Juno the Bakery is in Østerbro - a short Metro ride from the centre. Open Tue–Sat from 7:30 AM. Get there early-ish to beat the queue.</span>
+      </div>
+      <div class="tip-item" style="margin-bottom:0">
+        <span class="tip-icon">→</span>
+        <span>Return flight is 4:15 PM - leave the restaurant at 2:00 PM for the airport (20–30 min).</span>
+      </div>
+    </div>
+
+    <!-- Return Day 2 -->
+    <div style="background: var(--dark); border-radius:12px; overflow:hidden; color:var(--cream);">
+      <div style="background:#242018; padding:16px 22px; border-bottom:0.5px solid rgba(255,255,255,0.08);">
+        <div style="font-size:9px; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:var(--copper-light); margin-bottom:4px;">Day 2 · Wednesday 22 April</div>
+        <div style="font-family:'Cormorant Garamond', serif; font-size:22px; font-weight:300; line-height:1.1;">Morning coffee, then lunch</div>
+      </div>
+
+      <div style="padding:20px 22px;">
+        <!-- Morning coffee -->
+        <div style="margin-bottom:18px; padding-bottom:18px; border-bottom:0.5px solid rgba(255,255,255,0.08);">
+          <div style="font-size:9px; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:var(--copper-light); margin-bottom:10px;">Morning · Coffee & a stroll</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <div style="width:32px; height:32px; background:rgba(184,121,74,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:14px;">☕</div>
+              <div>
+                <div style="font-family:'Cormorant Garamond', serif; font-size:16px; font-weight:400;">Prolog Coffee Bar</div>
+                <div style="font-size:12px; color:rgba(247,244,238,0.5); line-height:1.5; margin-top:2px;">The meatpacking district's finest. Award-winning baristas, their own roastery. They serve Juno cardamom buns too - best of both worlds. Opens 7 AM weekdays.</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <div style="width:32px; height:32px; background:rgba(184,121,74,0.15); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:14px;">🥐</div>
+              <div>
+                <div style="font-family:'Cormorant Garamond', serif; font-size:16px; font-weight:400;">Or: Juno the Bakery</div>
+                <div style="font-size:12px; color:rgba(247,244,238,0.5); line-height:1.5; margin-top:2px;">If we haven't made it yet - the cardamom bun, almond croissant, and sourdough are extraordinary. Opens 7:30 AM, Østerbro.</div>
+                <div style="margin-top:8px; padding:8px 12px; border-left:1.5px solid rgba(184,121,74,0.5); font-size:11px; font-style:italic; color:rgba(247,244,238,0.5); line-height:1.5;">"The cardamom bun might be the best I've ever had."<span style="display:block; font-style:normal; font-size:9px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--copper-light); margin-top:4px;">- James Dimitri</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Schønnemann -->
+        <div>
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px;">
+            <div>
+              <div style="font-size:9px; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:var(--copper-light); margin-bottom:6px;">Lunch · Booked 12:00 PM</div>
+              <div style="font-family:'Cormorant Garamond', serif; font-size:26px; font-weight:300; line-height:1;">Schønnemann</div>
+              <div style="font-size:12px; color:rgba(247,244,238,0.45); margin-top:3px;">Hauser Plads 16 · Est. 1877 · Legendary smørrebrød</div>
+            </div>
+            <div style="font-size:9px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--copper); border:0.5px solid rgba(184,121,74,0.5); padding:4px 10px; border-radius:2px; white-space:nowrap; margin-top:4px;">✓ Booked</div>
+          </div>
+
+          <div style="font-size:10px; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:rgba(247,244,238,0.35); margin-bottom:10px;">Spring menu highlights</div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+            <div style="font-size:13px; color:rgba(247,244,238,0.75); line-height:1.4; padding-left:12px; border-left:1px solid rgba(184,121,74,0.3);">Two kinds of herring - chef's choice, onions & capers</div>
+            <div style="font-size:13px; color:rgba(247,244,238,0.75); line-height:1.4; padding-left:12px; border-left:1px solid rgba(184,121,74,0.3);">Asparagus, hollandaise & shrimps on rye</div>
+            <div style="font-size:13px; color:rgba(247,244,238,0.75); line-height:1.4; padding-left:12px; border-left:1px solid rgba(184,121,74,0.3);">Fried fillet of plaice, sauce remoulade</div>
+            <div style="font-size:13px; color:rgba(247,244,238,0.75); line-height:1.4; padding-left:12px; border-left:1px solid rgba(184,121,74,0.3);">Beef tartare with mixed Danish herbs</div>
+            <div style="font-size:13px; color:rgba(247,244,238,0.75); line-height:1.4; padding-left:12px; border-left:1px solid rgba(184,121,74,0.3);">Smoked eel with warm scrambled eggs on rye</div>
+            <div style="font-size:13px; color:rgba(247,244,238,0.75); line-height:1.4; padding-left:12px; border-left:1px solid rgba(184,121,74,0.3);">The legendary Stjerneskud - fried & steamed plaice, shrimps, fish roe & mayo</div>
+            <div style="font-size:13px; color:rgba(247,244,238,0.75); line-height:1.4; padding-left:12px; border-left:1px solid rgba(184,121,74,0.3);">130+ types of aquavit · Danish beer on draught</div>
+          </div>
+
+          <div style="background:rgba(184,121,74,0.1); border-radius:6px; padding:12px 14px; font-size:12px; color:rgba(247,244,238,0.6); line-height:1.6; margin-bottom:14px;">
+            Copenhagen's most iconic smørrebrød institution. Since 1877 - green walls, white-shirted waiters, sand on the floorboards, and a battery of aquavit. In-house baked rye bread, house-matured herring. The rarest of things: somewhere truly irreplaceable.
+          </div>
+
+          <div style="margin-bottom:16px; padding:12px 14px; border-left:2px solid rgba(184,121,74,0.6); background:rgba(184,121,74,0.06); border-radius:0 4px 4px 0; font-size:12px; font-style:italic; color:rgba(247,244,238,0.65); line-height:1.6;">
+            "A Copenhagen institution since 1877 and known for serving some of the best smørrebrød in the city. I tried the plaice and shrimp tower. Both were incredible. Great service too."
+            <span style="display:block; font-style:normal; font-size:10px; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; color:var(--copper-light); margin-top:6px;">- James Dimitri · <a href="https://jamesdimitri.co.uk/2024/02/01/how-to-eat-well-in-copenhagen/" target="_blank" style="color:var(--copper-light);">How To Eat Well in Copenhagen</a></span>
+          </div>
+
+          <a href="https://www.restaurantschonnemann.dk/en/menu/" target="_blank" style="display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; color:var(--copper-light); text-decoration:none; border:0.5px solid rgba(184,121,74,0.5); padding:5px 12px; border-radius:2px; margin-bottom:16px;">↗ View lunch menu</a>
+
+          <div style="font-size:12px; font-weight:500; color:var(--copper-light);">⏱ Leave the restaurant at 2:00 PM · BA819 departs 4:15 PM</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- /sidebar -->
+
+</div>
+
+<footer>
+  Made with love for an extraordinary person ·
+  <span>Copenhagen, 21 April 2025</span>
+</footer>
+
+</body>
+</html>
